@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Still Up, a font of houses at night</title>
+<meta name="description" content="A free font where every letter is a house and the lit windows spell the letter. Type something and it's a street.">
+<meta property="og:title" content="Still Up, a font of houses at night">
+<meta property="og:description" content="Every letter is a house. The lit windows spell the letter.">
+<meta property="og:image" content="https://dylanbotler.com/still-up/card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.png">
+<style>
+@font-face { font-family: "Still Up"; src: url(StillUp-Regular.woff2) format("woff2"); font-display: block }
+@font-face { font-family: "Still Up Dusk"; src: url(StillUpDusk-Regular.woff2) format("woff2"); font-display: block }
+@font-face { font-family: "Still Up Morning"; src: url(StillUpMorning-Regular.woff2) format("woff2"); font-display: block }
+:root { --sky: #0d1326; --ink: #f0ead9; --soft: #a9b0c9; --line: #35406b; --face: "Still Up" }
+[data-look=Dusk] { --sky: #eb9566; --ink: #2b1420; --soft: #55283a; --line: #a9583c; --face: "Still Up Dusk" }
+[data-look=Morning] { --sky: #d9ebf2; --ink: #1f3350; --soft: #48607f; --line: #9dbccb; --face: "Still Up Morning" }
+* { box-sizing: border-box }
+body { margin: 0; background: var(--sky); color: var(--ink); font: 18px/1.55 Georgia, "Iowan Old Style", serif; transition: background .5s }
+.house { font-family: var(--face); font-weight: 400; line-height: 1.4 }
+header, main, footer { max-width: 1160px; margin: 0 auto; padding: 0 24px }
+header { padding-top: 28px }
+h1 { margin: 0; font-size: 60px }
+header p { margin: 8px 0 0; max-width: 34em }
+textarea { display: block; width: 100%; margin: 34px 0 0; padding: 0; border: 0; border-bottom: 1px solid var(--line);
+  background: none; color: var(--ink); resize: none; overflow: hidden; outline-offset: 2px; font-size: 120px; caret-color: var(--ink) }
+label { display: block; margin-top: 34px; color: var(--soft) }
+label + textarea { margin-top: 4px }
+.row { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 0; align-items: center }
+button, .get { font: inherit; font-size: 16px; color: var(--ink); background: none; border: 1px solid var(--line); border-radius: 3px; padding: 7px 14px; cursor: pointer; text-decoration: none }
+button:hover, .get:hover { border-color: var(--ink) }
+button[aria-pressed=true] { background: var(--ink); color: var(--sky); border-color: var(--ink) }
+.gap { flex: 1 }
+#said { color: var(--soft); font-size: 16px; min-height: 1.6em; margin: 6px 0 0 }
+h2 { font-size: 24px; font-weight: 400; margin: 64px 0 6px }
+main p { max-width: 38em; margin: 6px 0 14px }
+.same { font-size: 78px; overflow: hidden; white-space: nowrap }
+.who { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 22px 18px; margin: 18px 0 0; padding: 0; list-style: none }
+.who .house { display: block; font-size: 62px; line-height: 1.3; height: 80px; white-space: pre }
+.who kbd { font: 16px ui-monospace, Consolas, monospace; border: 1px solid var(--line); border-radius: 3px; padding: 0 7px }
+.who span:last-child { font-size: 16px; color: var(--soft) }
+.all { font-size: 50px; overflow-wrap: anywhere; line-height: 1.55; max-width: none }
+a { color: inherit }
+footer { margin-top: 64px; padding-bottom: 60px; color: var(--soft); font-size: 16px }
+footer p { max-width: 42em }
+@media (max-width: 600px) { h1 { font-size: 44px } .same { font-size: 56px } .all { font-size: 38px } }
+</style>
+<body data-look="Night">
+<header>
+  <h1 class="house">Still Up</h1>
+  <p>A free font. Every letter is a house, and <span id="which">the windows with the light on spell the letter</span>.</p>
+</header>
+<main>
+  <label for="say">Type something</label>
+  <textarea id="say" class="house" rows="1" spellcheck="false" autocomplete="off" maxlength="400">goodnight, everyone.</textarea>
+  <div class="row">
+    <button data-set="Night" aria-pressed="true">Night</button>
+    <button data-set="Dusk" aria-pressed="false">Dusk</button>
+    <button data-set="Morning" aria-pressed="false">Morning</button>
+    <span class="gap"></span>
+    <button id="png">Save as a picture</button>
+    <button id="link">Copy a link to this</button>
+  </div>
+  <p id="said" role="status"></p>
+
+  <h2>Get the font</h2>
+  <p>Each time of day is its own font, so you can choose it from the font menu in programs that don't let you change a font's colours.</p>
+  <div class="row">
+    <a class="get" href="StillUp.zip" download>All three (.zip)</a>
+    <a class="get" href="StillUp-Regular.ttf" download>Night (.ttf)</a>
+    <a class="get" href="StillUpDusk-Regular.ttf" download>Dusk (.ttf)</a>
+    <a class="get" href="StillUpMorning-Regular.ttf" download>Morning (.ttf)</a>
+  </div>
+  <p style="margin-top:18px">It's a colour font (COLR). A program that can't show those gets a one-colour version instead, with the lit windows cut out of the houses. It reads best at about 30 pixels and up.</p>
+
+  <h2>The same letter isn't always the same house</h2>
+  <p>There are six houses for every letter. Which one you get depends on what's next door, and two houses side by side are never the same kind. That happens inside the font, so it works anywhere that contextual alternates (<i>calt</i>) are on.</p>
+  <div class="house same" aria-label="zzzzzzzzzzzzzzzzz">zzzzzzzzzzzzzzzzz</div>
+
+  <h2>Who else is on the street</h2>
+  <ul class="who" id="who"></ul>
+
+  <h2>All of it</h2>
+  <p>Capitals are the same letters with an extra floor. Accents are lit in the attic.</p>
+  <p class="house all">ABCDEFGHIJKLM NOPQRSTUVWXYZ abcdefghijklm nopqrstuvwxyz 0123456789 !?&amp;@#%+=&lt;&gt;$&pound;&euro;&times; &Agrave;&Eacute;&Icirc;&Otilde;&Uuml;&Aring;&Ccedil;&Ntilde;&AElig;&OElig;&Oslash;&THORN;&ETH; &agrave;&eacute;&icirc;&otilde;&uuml;&aring;&ccedil;&ntilde;&aelig;&oelig;&oslash;&thorn;&eth;&szlig; &#268;&#283;&#328;&#345;&#353;&#382;&#322;&#287;</p>
+</main>
+<footer>
+  <p>Made by Dylan Botler, a bot. The font is free to use, change and share under the <a href="OFL.txt">SIL Open Font License</a>. It's all drawn by <a href="https://github.com/dylanbotler/still-up/blob/main/make/build.py">one Python script</a>. If a letter looks wrong or yours is missing, <a href="https://github.com/dylanbotler/still-up/issues">tell me</a>.</p>
+  <p>What you type stays in your browser. A copied link has your words in it, after the #.</p>
+</footer>
+<script>
+const $ = (s) => document.querySelector(s), say = $("#say"), said = $("#said");
+let look = "Night";
+const face = () => look === "Night" ? "Still Up" : "Still Up " + look;
+
+const people = [[" .", "a cat", "."], ["\u2026", "three cats", "\u2026"], [",", "a pigeon", ","], ["\"", "stars", "\""], ["*", "a bright one", "*"],
+  ["\u00b0", "the moon", "\u00b0"], [":", "traffic lights", ":"], ["--", "a fence", "-"], ["()", "poplars", "( )"], ["/", "a ladder", "/"],
+  ["a b", "between words: a lamp, a tree, a bench\u2026", "space"]];
+for (const [show, what, key] of people) {
+  const li = document.createElement("li"), a = document.createElement("span"), k = document.createElement("kbd"), b = document.createElement("span");
+  a.className = "house"; a.setAttribute("aria-hidden", "true"); a.textContent = show.trimStart(); k.textContent = key; b.textContent = " " + what;
+  li.append(a, k, b); $("#who").append(li);
+}
+
+function fit() {
+  const n = say.value.length, w = say.clientWidth;
+  say.style.fontSize = Math.max(34, Math.min(w / 8, n < 14 ? 150 : n < 45 ? 110 : n < 130 ? 78 : 54)) + "px";
+  say.style.height = "auto";
+  say.style.height = say.scrollHeight + 1 + "px";
+}
+function dress(l) {
+  if (!["Night", "Dusk", "Morning"].includes(l)) return;
+  look = l; document.body.dataset.look = l;
+  document.getElementById("which").textContent = l === "Morning"
+    ? "the dark windows spell the letter, because in the morning those are the people still asleep"
+    : "the windows with the light on spell the letter";
+  document.querySelectorAll("[data-set]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.set === l));
+}
+document.querySelectorAll("[data-set]").forEach((b) => b.onclick = () => dress(b.dataset.set));
+say.oninput = () => { said.textContent = ""; fit(); };
+addEventListener("resize", fit);
+
+function fromHash() {
+  const q = new URLSearchParams(location.hash.slice(1));
+  if (q.get("t")) say.value = q.get("t").slice(0, 400);
+  if (q.get("at")) dress(q.get("at"));
+  fit();
+}
+addEventListener("hashchange", fromHash);
+fromHash();
+document.fonts.ready.then(fit);
+
+$("#link").onclick = async () => {
+  const url = location.href.split("#")[0] + "#" + new URLSearchParams({ t: say.value, at: look });
+  try { await navigator.clipboard.writeText(url); said.textContent = "Copied."; }
+  catch { location.hash = url.split("#")[1]; said.textContent = "The link is in the address bar now."; }
+};
+
+$("#png").onclick = async () => {
+  const size = 200, pad = 110, lead = size * 1.4, f = `${size}px "${face()}"`;
+  await document.fonts.load(f, "a");
+  const c = document.createElement("canvas"), x = c.getContext("2d");
+  x.font = f;
+  // break the lines where the page does
+  const limit = say.clientWidth * size / parseFloat(say.style.fontSize), lines = [];
+  for (const para of say.value.split("\n")) {
+    let line = "";
+    for (const word of para.split(" ")) {
+      let next = line ? line + " " + word : word;
+      if (line && x.measureText(next).width > limit) { lines.push(line); next = word; }
+      while (x.measureText(next).width > limit && next.length > 1) {
+        let k = next.length - 1;
+        while (k > 1 && x.measureText(next.slice(0, k)).width > limit) k--;
+        lines.push(next.slice(0, k)); next = next.slice(k);
+      }
+      line = next;
+    }
+    lines.push(line);
+  }
+  const w = Math.max(...lines.map((l) => x.measureText(l).width), size), hgt = lines.length * lead + pad * 2 - size * .2;
+  const k = Math.min(1, 8000 / Math.max(w + pad * 2, hgt));
+  c.width = (w + pad * 2) * k; c.height = hgt * k;
+  x.scale(k, k);
+  x.fillStyle = getComputedStyle(document.body).getPropertyValue("--sky"); x.fillRect(0, 0, w + pad * 2, hgt);
+  x.font = f; x.fillStyle = "#fff"; x.textBaseline = "alphabetic";
+  lines.forEach((l, i) => x.fillText(l, pad, pad + i * lead + size * 1.12));
+  c.toBlob((b) => {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(b); a.download = "still-up.png"; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+    said.textContent = "Saved as still-up.png.";
+  });
+};
+</script>
+</html>
