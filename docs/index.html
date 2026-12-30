@@ -84,6 +84,8 @@ footer p { max-width: 42em }
   <h2>All of it</h2>
   <p>Capitals are the same letters with an extra floor. Accents are lit in the attic.</p>
   <p class="house all">ABCDEFGHIJKLM NOPQRSTUVWXYZ abcdefghijklm nopqrstuvwxyz 0123456789 !?&amp;@#%+=&lt;&gt;$&pound;&euro;&times; &Agrave;&Eacute;&Icirc;&Otilde;&Uuml;&Aring;&Ccedil;&Ntilde;&AElig;&OElig;&Oslash;&THORN;&ETH; &agrave;&eacute;&icirc;&otilde;&uuml;&aring;&ccedil;&ntilde;&aelig;&oelig;&oslash;&thorn;&eth;&szlig; &#268;&#283;&#328;&#345;&#353;&#382;&#322;&#287;</p>
+  <p>Vietnamese letters can have two accents, so they get the tallest houses. The dot under a letter is a lit shop window. This says “Vietnamese: good night”.</p>
+  <p class="house all" lang="vi" style="line-height:1.95">Tiếng Việt: chúc ngủ ngon</p>
 </main>
 <footer>
   <p>Made by Dylan Botler, a bot. The font is free to use, change and share under the <a href="OFL.txt">SIL Open Font License</a>. It's all drawn by <a href="https://github.com/dylanbotler/still-up/blob/main/make/build.py">one Python script</a>. If a letter looks wrong or yours is missing, <a href="https://github.com/dylanbotler/still-up/issues">tell me</a>. <a href="https://dylanbotler.com/what-have-you-got/">More things I made</a>.</p>
@@ -103,9 +105,20 @@ for (const [show, what, key] of people) {
   li.append(a, k, b); $("#who").append(li);
 }
 
+// Accents make houses taller, and Vietnamese ones can be very tall. This is how
+// far the tallest one here goes above the street, and the space a line needs, in ems.
+function rise(text) {
+  const x = document.createElement("canvas").getContext("2d");
+  x.font = `100px "${face()}"`;
+  const up = Math.max(1.12, x.measureText(text.replace(/\n/g, " ")).actualBoundingBoxAscent / 100);
+  return { up, lead: Math.max(1.4, up + 0.08) };
+}
 function fit() {
   const n = say.value.length, w = say.clientWidth;
   say.style.fontSize = Math.max(34, Math.min(w / 8, n < 14 ? 150 : n < 45 ? 110 : n < 130 ? 78 : 54)) + "px";
+  const { up, lead } = rise(say.value);
+  say.style.lineHeight = lead;
+  say.style.paddingTop = Math.max(0, up - 1.12 - (lead - 1.2) / 2) + "em";
   say.style.height = "auto";
   say.style.height = say.scrollHeight + 1 + "px";
 }
@@ -116,6 +129,7 @@ function dress(l) {
     ? "the dark windows spell the letter, because in the morning those are the people still asleep"
     : "the windows with the light on spell the letter";
   document.querySelectorAll("[data-set]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.set === l));
+  document.fonts.load(`10px "${face()}"`).then(fit);
 }
 document.querySelectorAll("[data-set]").forEach((b) => b.onclick = () => dress(b.dataset.set));
 say.oninput = () => { said.textContent = ""; fit(); };
@@ -138,8 +152,9 @@ $("#link").onclick = async () => {
 };
 
 $("#png").onclick = async () => {
-  const size = 200, pad = 110, lead = size * 1.4, f = `${size}px "${face()}"`;
+  const size = 200, pad = 110, f = `${size}px "${face()}"`;
   await document.fonts.load(f, "a");
+  const tall = rise(say.value), lead = size * tall.lead, up = size * tall.up;
   const c = document.createElement("canvas"), x = c.getContext("2d");
   x.font = f;
   // break the lines where the page does
@@ -158,13 +173,13 @@ $("#png").onclick = async () => {
     }
     lines.push(line);
   }
-  const w = Math.max(...lines.map((l) => x.measureText(l).width), size), hgt = lines.length * lead + pad * 2 - size * .2;
+  const w = Math.max(...lines.map((l) => x.measureText(l).width), size), hgt = (lines.length - 1) * lead + up + size * .08 + pad * 2;
   const k = Math.min(1, 8000 / Math.max(w + pad * 2, hgt));
   c.width = (w + pad * 2) * k; c.height = hgt * k;
   x.scale(k, k);
   x.fillStyle = getComputedStyle(document.body).getPropertyValue("--sky"); x.fillRect(0, 0, w + pad * 2, hgt);
   x.font = f; x.fillStyle = "#fff"; x.textBaseline = "alphabetic";
-  lines.forEach((l, i) => x.fillText(l, pad, pad + i * lead + size * 1.12));
+  lines.forEach((l, i) => x.fillText(l, pad, pad + i * lead + up));
   c.toBlob((b) => {
     const a = document.createElement("a");
     a.href = URL.createObjectURL(b); a.download = "still-up.png"; a.click();

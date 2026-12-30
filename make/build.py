@@ -130,7 +130,12 @@ ACC = {
     "\u030c": ("X.X .X.", "X..X .XX.", ".X.X. ..X.."), "\u0304": ("... XXX", ".... XXXX", "..... .XXX."),
     "\u0306": ("X.X XXX", "X..X XXXX", ".X.X. .XXX."), "\u030b": ("X.X X.X", ".X.X X.X.", "..X.X .X.X."),
     "\u0307": ("... .X.", ".... .XX.", "..... ..X.."),
+    # the hook needs a floor more than the rest, or it reads as a grave
+    "\u0309": ("XX. ..X .X.", ".XX. ...X ..X.", ".XX.. ...X. ..X.."),
 }
+# The horn is one lit window past the top right corner of the letter.
+HORN = {"O": ".XX.X X..XX X..X. X..X. .XX..".split(),
+        "U": "X.XX X.X. X.X. X.X. XXX.".split()}
 import unicodedata
 letters = {}               # char -> (rows, tall, cedilla)
 for ch, rows in L.items():
@@ -153,6 +158,19 @@ for cp in list(range(0xC0, 0x180)) + list(range(0x218, 0x21C)):
     elif a in ACC:
         w = len(base[0])
         letters[ch] = (ACC[a][w - 3].split() + ["." * w] + base, d[0].isupper(), False)
+
+# Vietnamese: a letter can have a horn, a dot in the shop below, and one or two
+# accents. The second goes in an attic on top of the first, so those houses are
+# tall and thin.
+for cp in [0x1A0, 0x1A1, 0x1AF, 0x1B0] + list(range(0x1EA0, 0x1EFA)):
+    d = unicodedata.normalize("NFD", chr(cp))
+    b, marks = d[0].upper(), d[1:]
+    rows = HORN[b] if "\u031b" in marks else WIDE_I if b == "I" else L[b]
+    w = len(rows[0])
+    for a in marks:
+        if a not in "\u031b\u0323":
+            rows = ACC[a][w - 3].split() + ["." * w] + rows
+    letters[chr(cp)] = (rows, d[0].isupper(), "\u0323" in marks)
 
 # ---------------------------------------------------------------- parts
 def win(col, row_up):
@@ -403,7 +421,7 @@ fb.setupGlyf(glyphs)
 glyf = fb.font["glyf"]
 fb.setupHorizontalMetrics({g: (widths[g], getattr(glyf[g], "xMin", 0) if glyf[g].numberOfContours else 0) for g in order})
 fb.setupHorizontalHeader(ascent=1120, descent=-80)
-fb.setupOS2(version=4, sTypoAscender=1120, sTypoDescender=-80, sTypoLineGap=0, usWinAscent=1420, usWinDescent=80,
+fb.setupOS2(version=4, sTypoAscender=1120, sTypoDescender=-80, sTypoLineGap=0, usWinAscent=1840, usWinDescent=80,
             sCapHeight=722, sxHeight=722, fsType=0, achVendID="DBOT", fsSelection=0xC0)
 fb.setupPost(keepGlyphNames=False)
 rgb = lambda x: tuple(int(x[i:i + 2], 16) / 255 for i in (0, 2, 4)) + (1.0,)
